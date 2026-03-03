@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Congratulations Slider</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+}
+.slider{
+  position:relative;
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+  overflow:hidden;
+}
+.slides{
+  display:flex;
+  transition:transform .5s ease;
+}
+.slide{
+  min-width:100%;
+}
+.slide img{
+  width:100%;
+  display:block;
+  border-radius:8px;
+}
+
+/* arrows */
+.nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.5);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  cursor:pointer;
+  font-size:18px;
+}
+.prev{ left:10px;}
+.next{ right:10px;}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+  <div class="slides" id="slides">
+
+    <!-- GANTI SRC dengan gambar Congratulations kamu -->
+    <div class="slide">
+      <img src="slide1.jpg">
+    </div>
+
+    <div class="slide">
+      <img src="slide2.jpg">
+    </div>
+
+    <div class="slide">
+      <img src="slide3.jpg">
+    </div>
+
+  </div>
+
+  <button class="nav prev" onclick="prev()">‹</button>
+  <button class="nav next" onclick="next()">›</button> </div>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const total = slides.children.length;
+
+function show(){
+  slides.style.transform = "translateX(" + (-index*100) + "%)"; }
+
+function next(){
+  index = (index+1) % total;
+  show();
+}
+
+function prev(){
+  index = (index-1+total) % total;
+  show();
+}
+
+/* auto slide */
+setInterval(next, 5000);
+</script>
+
+</body>
+</html>
